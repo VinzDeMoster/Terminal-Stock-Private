@@ -66,6 +66,15 @@ nav button.on{color:var(--ac);box-shadow:inset 0 2px 0 var(--ac)}
   <section class="pane" id="p-harga"><div class="panel"><div class="sub" style="padding-left:0">HARGA PER UNIT ASET</div><p class="muted" id="asset-note">Cari simbol saham, ETF, reksa dana yang terdaftar di bursa, indeks, komoditas, forex, atau kripto untuk melihat harga satu unit/lembar terbaru yang tersedia.</p><div class="row"><input class="field" id="asset-symbol" placeholder="Contoh: NASDAQ:AAPL, AMEX:VOO, IDX:BBCA" autocomplete="off"><button class="action primary" id="asset-search">Lihat harga</button></div><div class="row" style="margin-top:8px"><button class="small-btn asset-pick" data-symbol="NASDAQ:AAPL">AAPL</button><button class="small-btn asset-pick" data-symbol="AMEX:VOO">VOO</button><button class="small-btn asset-pick" data-symbol="AMEX:SPY">SPY</button><button class="small-btn asset-pick" data-symbol="IDX:BBCA">BBCA</button><button class="small-btn asset-pick" data-symbol="BINANCE:BTCUSDT">BTC</button><button class="small-btn asset-pick" data-symbol="OANDA:XAUUSD">Emas</button></div><div class="statusline" id="asset-status">Masukkan simbol aset untuk melihat harga per unit.</div><div id="asset-info" style="min-height:220px"></div><p class="muted">Harga mengikuti data dari TradingView dan dapat tertunda tergantung bursa serta jenis aset. Harga satu unit/lembar tidak termasuk biaya transaksi, pajak, spread, atau kurs konversi. Ini informasi pasar, bukan ajakan membeli.</p></div></section>
   <section class="pane" id="p-owners"><div class="panel"><div class="sub" style="padding-left:0">INFORMASI PERUSAHAAN & PEMILIK</div><p class="muted">Cari perusahaan untuk melihat organisasi induk/pemilik yang tercatat, pendiri, CEO, dan lokasi kantor pusat jika tersedia.</p><div class="row"><input class="field" id="owner-search" placeholder="Nama perusahaan, mis. Microsoft atau Toyota" autocomplete="off"><button class="action primary" id="owner-search-btn" type="button">Cari</button></div><div id="owner-status" class="statusline"></div><div id="owner-results"></div><p class="muted">Data bersumber dari Wikidata dan dapat tidak lengkap atau tertinggal. CEO/pendiri bukan otomatis pemilik saham. Pemegang saham utama tidak selalu dipublikasikan; periksa laporan tahunan dan keterbukaan resmi perusahaan.</p></div></section>
   <section class="pane" id="p-watch"><div class="panel"><div class="sub" style="padding-left:0">WATCHLIST / FAVORIT</div><p class="muted">Cari nama perusahaan atau kode saham. Pilih hasil pencarian untuk menambahkannya. Kamu juga bisa memasukkan simbol TradingView lengkap.</p><div class="row"><input class="field" id="watch-search" placeholder="Cari kode/nama, mis. BBCA atau Apple" autocomplete="off"><button class="action" id="watch-search-btn" type="button">Cari</button></div><div id="watch-suggestions" class="card" style="display:none"></div><form class="row" id="watch-form" style="margin-top:8px"><input class="field" id="watch-symbol" placeholder="Atau simbol lengkap: IDX:BBCA" maxlength="40" required><button class="action primary" type="submit">＋ Tambah</button></form><div class="statusline" id="watch-status"></div><div id="watch-items" class="card"></div><div class="sub">KUTIPAN WATCHLIST</div><div id="watch-quotes" style="height:460px"></div></div></section>
+  <section class="pane" id="p-alert"><div class="panel"><div class="sub" style="padding-left:0">NOTIFIKASI PERGERAKAN HARGA</div>
+    <p class="muted">Pantau perubahan harga saham dan ETF Amerika Serikat melalui streaming data. Peringatan muncul saat perubahan harian menyentuh ambang yang kamu tentukan.</p>
+    <div class="card"><label class="muted" for="alert-token">Finnhub API token (disimpan sementara di sesi browser)</label><div class="row" style="margin-top:6px"><input class="field" id="alert-token" type="password" autocomplete="off" placeholder="Tempel API token"><button class="action primary" id="alert-connect" type="button">Hubungkan</button><button class="action" id="alert-disconnect" type="button">Putuskan</button></div>
+      <div class="statusline" id="alert-connection">Belum terhubung.</div><button class="small-btn" id="alert-permission" type="button">🔔 Izinkan notifikasi</button>
+    </div>
+    <form id="alert-form" class="card"><div class="sub" style="padding:0 0 8px">BUAT PERINGATAN</div><div class="row"><input class="field" id="alert-symbol" placeholder="Ticker AS, contoh VOO / AAPL" maxlength="20" required><select class="field" id="alert-direction" style="max-width:125px"><option value="both">Naik / turun</option><option value="up">Naik saja</option><option value="down">Turun saja</option></select><input class="field" id="alert-threshold" type="number" min="0.1" max="50" step="0.1" value="2" style="max-width:100px" required><span class="muted">%</span><button class="action primary" type="submit">＋ Tambah</button></div><p class="muted">Contoh: 2% berarti notifikasi saat perubahan dari penutupan sebelumnya mencapai +2% atau -2% sesuai arah pilihan.</p></form>
+    <div class="row" style="justify-content:space-between"><strong>Daftar peringatan</strong><button class="small-btn" id="alert-refresh" type="button">Segarkan koneksi</button></div><div id="alert-status" class="statusline">Tambahkan ticker saham/ETF AS yang ingin dipantau.</div><div id="alert-items" class="card"></div>
+    <p class="muted">Catatan data: Finnhub menyediakan streaming perdagangan real-time untuk saham AS. Tidak semua bursa internasional didukung real-time; kode IDX:BBCA, saham negara lain, forex, dan aset lain tidak akan diproses oleh fitur ini. Notifikasi hanya berjalan saat halaman tetap terbuka dan koneksi internet aktif; browser/Android dapat menangguhkan aktivitas saat perangkat tidur. API token pribadi terlihat oleh siapa pun yang dapat mengakses sesi/perangkat ini, jadi jangan tempel token di komputer umum atau membagikan halaman yang berisi token.</p>
+  </div></section>
 </div>
 <p class="note">Data harga dari TradingView (sebagian bursa tertunda). Berita dikurasi dari penerbit tepercaya, tetapi bukan pemeriksaan fakta independen. Jam mengikuti zona waktu dan sesi reguler masing-masing bursa; kalender libur khusus perlu dikonfirmasi di situs resmi bursa. Bukan saran investasi.</p>
 <nav id="nav"></nav>
@@ -193,7 +202,7 @@ const R = {
   chart: () => chartGo(cur.df)
 };
 
-const TABS = [["pasar","Pasar"],["berita","Berita"],["kurs","Kurs"],["harga","Harga Aset"],["jam","Jam Global"],["owners","Pemilik"],["watch","Watchlist"],["saring","Saring"],["sektor","Sektor"],["dividen","Dividen"],["etf","ETF"],["chart","Chart"]];
+const TABS = [["pasar","Pasar"],["berita","Berita"],["kurs","Kurs"],["harga","Harga Aset"],["jam","Jam Global"],["owners","Pemilik"],["watch","Watchlist"],["alert","Alert Harga"],["saring","Saring"],["sektor","Sektor"],["dividen","Dividen"],["etf","ETF"],["chart","Chart"]];
 function show(k) {
   tab = k;
   try { localStorage.setItem("tg_tab", k); } catch(e) {}
@@ -312,6 +321,107 @@ $("watch-search-btn").addEventListener("click",findWatchSymbols);
 $("watch-suggestions").addEventListener("click",e=>{const b=e.target.closest("[data-symbol]");if(b)addWatchSymbol(b.dataset.symbol);});
 $("watch-form").addEventListener("submit",e=>{e.preventDefault();addWatchSymbol($("watch-symbol").value);});
 $("watch-items").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b)return;watchlist.splice(Number(b.dataset.remove),1);renderWatchlist();});
+
+// ---- Price alerts: Finnhub real-time US-stock trade stream (user-provided token).
+let priceAlerts=safeGet("tg_price_alerts",[]);
+let alertSocket=null, alertBaselines={}, alertPrices={}, alertReconnectTimer=null, alertReconnectDelay=3000;
+function savePriceAlerts(){safeSet("tg_price_alerts",priceAlerts);}
+function alertTicker(raw){
+ const v=String(raw||"").trim().toUpperCase().replace(/\\s+/g,"");
+ if(/^(NASDAQ|NYSE|AMEX|NYSEARCA):[A-Z0-9.\\-]+$/.test(v))return v.split(":")[1];
+ if(/^[A-Z][A-Z0-9.\\-]{0,9}$/.test(v))return v;
+ return "";
+}
+function renderPriceAlerts(){
+ const host=$("alert-items");if(!host)return;
+ if(!priceAlerts.length){host.innerHTML=`<div class="muted">${tr("Tidak ada peringatan tersimpan.")}</div>`;return;}
+ host.innerHTML=priceAlerts.map((a,i)=>{const q=alertPrices[a.symbol];return `<div class="watch-row"><span><strong>${esc(a.symbol)}</strong><br><span class="muted">${a.direction==="both"?"±":a.direction==="up"?"↑":"↓"} ${Number(a.threshold).toLocaleString(LANG==="id"?"id-ID":"en-US")}% · ${a.triggered?tr("Terpicu"):tr("Aktif")}</span><br><span class="muted">${q?`${tr("Harga terakhir")}: ${Number(q.price).toLocaleString()} · ${tr("Perubahan harian")}: ${q.change.toFixed(2)}%`:"Menunggu data perdagangan…"}</span></span><button class="small-btn" data-alert-remove="${i}">${tr("Hapus")}</button></div>`;}).join("");
+}
+function alertNotify(a,price,change){
+ if(!("Notification" in window)||Notification.permission!=="granted")return;
+ try{const dir=change>=0?"▲":"▼";const n=new Notification(`${tr("Notifikasi harga")}: ${a.symbol}`,{body:`${dir} ${change.toFixed(2)}% · ${tr("Harga terakhir")}: ${price}`,tag:"tg-alert-"+a.id});n.onclick=()=>{window.focus();show("alert");};}catch(e){}
+}
+function updateAlertPrice(symbol,price){
+ const base=alertBaselines[symbol];if(!base||!Number.isFinite(price)||price<=0)return;
+ const change=((price/base)-1)*100;alertPrices[symbol]={price,change,time:Date.now()};
+ for(const a of priceAlerts){
+  if(a.symbol!==symbol||a.triggered)continue;
+  const hit=(a.direction==="both"&&Math.abs(change)>=a.threshold)||(a.direction==="up"&&change>=a.threshold)||(a.direction==="down"&&change<=-a.threshold);
+  if(hit){a.triggered=true;a.triggeredAt=Date.now();savePriceAlerts();alertNotify(a,price,change);}
+ }
+ renderPriceAlerts();
+}
+async function loadAlertBaseline(symbol,token){
+ const url=`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(symbol)}&token=${encodeURIComponent(token)}`;
+ const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);
+ const q=await r.json();if(!q||!Number(q.pc)||!Number(q.c))throw Error("No quote");
+ alertBaselines[symbol]=Number(q.pc);alertPrices[symbol]={price:Number(q.c),change:Number(q.dp)||((Number(q.c)/Number(q.pc)-1)*100),time:Date.now()};
+ renderPriceAlerts();
+}
+function closeAlertSocket(manual=false){
+ if(alertReconnectTimer){clearTimeout(alertReconnectTimer);alertReconnectTimer=null;}
+ if(alertSocket){try{alertSocket.onclose=null;alertSocket.close();}catch(e){}alertSocket=null;}
+ if(manual)$("alert-connection").textContent=tr("Koneksi terputus.");
+}
+async function connectPriceAlerts(){
+ const token=$("alert-token").value.trim()||(()=>{try{return sessionStorage.getItem("tg_finnhub_token")||""}catch(e){return ""}})();
+ if(!token){$("alert-connection").textContent=tr("Tempel API token");return;}
+ try{sessionStorage.setItem("tg_finnhub_token",token);}catch(e){}
+ closeAlertSocket(false);
+ const symbols=[...new Set(priceAlerts.map(a=>a.symbol))];
+ if(!symbols.length){$("alert-connection").textContent=LANG==="id"?"Token tersimpan sementara. Tambahkan ticker untuk mulai memantau.":"Token held for this session. Add a ticker to start monitoring.";return;}
+ $("alert-connection").textContent=LANG==="id"?"Menghubungkan ke feed harga…":"Connecting to price feed…";
+ const ws=new WebSocket("wss://ws.finnhub.io?token="+encodeURIComponent(token));alertSocket=ws;
+ ws.onopen=async()=>{
+  alertReconnectDelay=3000;$("alert-connection").textContent=tr("Koneksi streaming aktif.");
+  for(const symbol of symbols){
+   try{await loadAlertBaseline(symbol,token);if(alertSocket===ws&&ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({type:"subscribe",symbol}));}
+   catch(e){$("alert-status").textContent=`${symbol}: ${tr("Data harga belum tersedia untuk ticker ini.")}`;}
+   await new Promise(resolve=>setTimeout(resolve,350));
+  }
+ };
+ ws.onmessage=e=>{
+  let msg;try{msg=JSON.parse(e.data)}catch(err){return;}
+  if(msg.type==="trade"&&Array.isArray(msg.data))for(const trade of msg.data)updateAlertPrice(trade.s,Number(trade.p));
+  else if(msg.type==="error")$("alert-status").textContent=String(msg.msg||"Streaming error");
+ };
+ ws.onerror=()=>{$("alert-connection").textContent=tr("API token tidak valid atau tidak dapat diakses.");};
+ ws.onclose=()=>{
+  if(alertSocket!==ws)return;alertSocket=null;
+  $("alert-connection").textContent=tr("Koneksi terputus.");
+  if(priceAlerts.length&&document.visibilityState==="visible"){
+   alertReconnectTimer=setTimeout(()=>connectPriceAlerts(),alertReconnectDelay);
+   alertReconnectDelay=Math.min(alertReconnectDelay*2,30000);
+  }
+ };
+}
+$("alert-connect").addEventListener("click",connectPriceAlerts);
+$("alert-disconnect").addEventListener("click",()=>{closeAlertSocket(true);try{sessionStorage.removeItem("tg_finnhub_token")}catch(e){}$("alert-token").value="";});
+$("alert-permission").addEventListener("click",async()=>{
+ if(!("Notification" in window)){$("alert-status").textContent=tr("Notifications are not supported");return;}
+ const p=await Notification.requestPermission();
+ $("alert-status").textContent=p==="granted"?(LANG==="id"?"Izin notifikasi aktif.":"Notifications are enabled."):tr("Notifikasi browser belum diizinkan.");
+});
+$("alert-form").addEventListener("submit",e=>{
+ e.preventDefault();const symbol=alertTicker($("alert-symbol").value),threshold=Number($("alert-threshold").value),direction=$("alert-direction").value;
+ if(!symbol){$("alert-status").textContent=tr("Ticker tidak didukung. Gunakan ticker saham/ETF AS seperti AAPL, VOO, SPY, atau QQQ.");return;}
+ if(!Number.isFinite(threshold)||threshold<=0||threshold>50){$("alert-status").textContent=tr("Ambang harus lebih besar dari 0 dan maksimal 50%.");return;}
+ if(priceAlerts.length>=20){$("alert-status").textContent=LANG==="id"?"Maksimal 20 peringatan agar koneksi tetap ringan.":"Maximum 20 alerts to keep the connection lightweight.";return;}
+ priceAlerts.push({id:Date.now()+"-"+Math.random().toString(36).slice(2,7),symbol,threshold,direction,triggered:false});
+ savePriceAlerts();$("alert-symbol").value="";renderPriceAlerts();
+ const token=$("alert-token").value.trim()||(()=>{try{return sessionStorage.getItem("tg_finnhub_token")||""}catch(e){return ""}})();
+ if(token)connectPriceAlerts();
+ $("alert-status").textContent=tr("Peringatan ditambahkan.");
+});
+$("alert-items").addEventListener("click",e=>{
+ const b=e.target.closest("[data-alert-remove]");if(!b)return;
+ priceAlerts.splice(Number(b.dataset.alertRemove),1);savePriceAlerts();renderPriceAlerts();
+ const token=$("alert-token").value.trim()||(()=>{try{return sessionStorage.getItem("tg_finnhub_token")||""}catch(e){return ""}})();
+ if(token&&priceAlerts.length)connectPriceAlerts();else if(!priceAlerts.length)closeAlertSocket(true);
+});
+$("alert-refresh").addEventListener("click",connectPriceAlerts);
+renderPriceAlerts();
+
 // ---- Agregasi berita internasional: artikel baru dan kemarin dari berbagai wilayah.
 const RSS_PROXY="https://api.rss2json.com/v1/api.json?rss_url=";
 let seenNews=new Set(safeGet("tg_seen_news",[]));let newsInitialized=false;let newsBusy=false;
@@ -447,6 +557,7 @@ $("asset-symbol").addEventListener("keydown",e=>{if(e.key==="Enter")loadAssetInf
 document.querySelectorAll(".asset-pick").forEach(b=>b.addEventListener("click",()=>loadAssetInfo(b.dataset.symbol)));
 
 const DICT={en:{
+"Alert Harga":"Price Alerts","NOTIFIKASI PERGERAKAN HARGA":"PRICE MOVEMENT ALERTS","Pantau perubahan harga saham dan ETF Amerika Serikat melalui streaming data. Peringatan muncul saat perubahan harian menyentuh ambang yang kamu tentukan.":"Monitor US stock and ETF prices through a streaming feed. Alerts appear when the daily change reaches your chosen threshold.","Finnhub API token (disimpan sementara di sesi browser)":"Finnhub API token (kept temporarily in this browser session)","Tempel API token":"Paste API token","Hubungkan":"Connect","Putuskan":"Disconnect","Belum terhubung.":"Not connected.","🔔 Izinkan notifikasi":"🔔 Enable notifications","BUAT PERINGATAN":"CREATE ALERT","Ticker AS, contoh VOO / AAPL":"US ticker, e.g. VOO / AAPL","Naik / turun":"Up / down","Naik saja":"Up only","Turun saja":"Down only","Contoh: 2% berarti notifikasi saat perubahan dari penutupan sebelumnya mencapai +2% atau -2% sesuai arah pilihan.":"Example: 2% triggers an alert when the change from the previous close reaches +2% or -2%, depending on your direction setting.","Daftar peringatan":"Alert list","Segarkan koneksi":"Reconnect","Tambahkan ticker saham/ETF AS yang ingin dipantau.":"Add a US stock/ETF ticker to monitor.","Catatan data: Finnhub menyediakan streaming perdagangan real-time untuk saham AS. Tidak semua bursa internasional didukung real-time; kode IDX:BBCA, saham negara lain, forex, dan aset lain tidak akan diproses oleh fitur ini. Notifikasi hanya berjalan saat halaman tetap terbuka dan koneksi internet aktif; browser/Android dapat menangguhkan aktivitas saat perangkat tidur. API token pribadi terlihat oleh siapa pun yang dapat mengakses sesi/perangkat ini, jadi jangan tempel token di komputer umum atau membagikan halaman yang berisi token.":"Data note: Finnhub provides real-time trade streaming for US stocks. Not all international exchanges are real-time; IDX:BBCA, other countries' stocks, forex and other assets are not handled by this feature. Notifications only work while the page remains open and the internet connection is active; browsers/Android may suspend activity while the device sleeps. Your private API token can be seen by anyone with access to this session/device, so do not paste it on a public computer or share a page containing the token.","API token tidak valid atau tidak dapat diakses.":"API token is invalid or unavailable.","Notifikasi browser belum diizinkan.":"Browser notifications are not enabled.","Koneksi streaming aktif.":"Streaming connection is active.","Koneksi terputus.":"Connection closed.","Tidak ada peringatan tersimpan.":"No saved alerts.","Terpicu":"Triggered","Aktif":"Active","Harga terakhir":"Latest price","Perubahan harian":"Daily change","Ticker tidak didukung. Gunakan ticker saham/ETF AS seperti AAPL, VOO, SPY, atau QQQ.":"Unsupported ticker. Use a US stock/ETF ticker such as AAPL, VOO, SPY or QQQ.","Peringatan ditambahkan.":"Alert added.","Ambang harus lebih besar dari 0 dan maksimal 50%.":"Threshold must be greater than 0 and at most 50%.","Data harga belum tersedia untuk ticker ini.":"Price data is not available for this ticker.","Notifikasi harga":"Price alert","Tidak ada data streaming untuk ticker ini.":"No streaming data for this ticker.","Menunggu data perdagangan…":"Waiting for trade data…","Harga":"Price",
 "HARGA PER UNIT ASET":"ASSET PRICE PER UNIT","Pilih USD, EUR, GBP, IDR, atau mata uang lain sebagai acuan. Menampilkan kurs referensi terbaru yang tersedia dari berbagai mata uang dunia; bukan harga jual/beli bank atau money changer.":"Choose USD, EUR, GBP, IDR, or another currency as the base. Shows the latest available reference rates for currencies worldwide; not bank or exchange-office buy/sell prices.","Mata uang dasar":"Base currency","Muat ulang":"Refresh","Perbarui":"Refresh","Masukkan simbol aset untuk melihat harga per unit.":"Enter an asset symbol to see its unit price.","Cari simbol saham, ETF, reksa dana yang terdaftar di bursa, indeks, komoditas, forex, atau kripto untuk melihat harga satu unit/lembar terbaru yang tersedia.":"Search a stock, ETF, exchange-listed fund, index, commodity, forex pair, or cryptocurrency symbol to see the latest available unit/share price.","Contoh: NASDAQ:AAPL, AMEX:VOO, IDX:BBCA":"Examples: NASDAQ:AAPL, AMEX:VOO, IDX:BBCA","Lihat harga":"Show price","Masukkan simbol aset untuk melihat harga per unit.":"Enter an asset symbol to see its unit price.","Harga mengikuti data dari TradingView dan dapat tertunda tergantung bursa serta jenis aset. Harga satu unit/lembar tidak termasuk biaya transaksi, pajak, spread, atau kurs konversi. Ini informasi pasar, bukan ajakan membeli.":"Prices are provided by TradingView and may be delayed depending on the exchange and asset type. The per-unit/share price excludes transaction fees, taxes, spreads, and currency conversion. Market information only, not a recommendation to buy.","Pilih USD, EUR, GBP, IDR, atau mata uang lain sebagai acuan. Menampilkan kurs referensi terbaru yang tersedia dari berbagai mata uang dunia; bukan harga jual/beli bank atau money changer.":"Choose USD, EUR, GBP, IDR, or another currency as the base. Shows the latest available reference rates for currencies worldwide; not bank or exchange-office buy/sell prices.","Enter an asset ticker first.":"Enter an asset ticker first.","Rate observation date is shown for each currency.":"The observation date is shown for each currency.","Showing latest available quote for":"Showing latest available quote for",
 "Pasar":"Markets","Berita":"News","Kurs":"Rates","Emas":"Gold","Harga Aset":"Asset Price","KURS MATA UANG DUNIA":"GLOBAL CURRENCY RATES","Mata uang dasar":"Base currency","Perbarui":"Refresh","Cari kode/nama mata uang":"Search currency code/name","Kurs referensi harian dari berbagai sumber resmi. Bukan harga jual/beli bank atau money changer.":"Daily reference rates from official sources. Not bank or exchange-office buy/sell prices.","Jam Global":"Global Hours","Pemilik":"Company Info","Saring":"Screener","Sektor":"Sectors","Dividen":"Dividends",
 "TERMINAL GLOBAL":"GLOBAL TERMINAL","Pilih":"Select","Seluruh dunia":"Worldwide","Asia":"Asia","JAM OPERASIONAL BURSA DUNIA":"GLOBAL EXCHANGE HOURS","Kumpulan berita internasional dari berbagai wilayah dan penerbit.":"International news from publishers worldwide.","Cari perusahaan untuk melihat organisasi induk/pemilik yang tercatat, pendiri, CEO, dan lokasi kantor pusat jika tersedia.":"Search a company to see recorded parent/owner organizations, founders, CEO, and headquarters location when available.","PETA SEKTOR NEGARA INI":"COUNTRY SECTOR MAP","SEKTOR DUNIA (ETF SEKTOR AS & GLOBAL)":"GLOBAL SECTORS (US & GLOBAL ETFs)","SAHAM DIVIDEN TERTINGGI":"TOP DIVIDEND STOCKS","buka di TradingView ↗":"open on TradingView ↗","ETF DIVIDEN & PENDAPATAN TERBAIK (klik judul kolom untuk mengurutkan)":"TOP DIVIDEND & INCOME ETFs (click column headers to sort)","PETA ETF AS (BERDASARKAN KELAS ASET)":"US ETF MAP (BY ASSET CLASS)","DAFTAR ETF":"ETF LIST","JAM OPERASIONAL BURSA DUNIA":"GLOBAL EXCHANGE HOURS",
@@ -467,7 +578,7 @@ function applyLanguage(){
  $("chips").innerHTML=ALL.map(m=>`<button data-m="${m.k}" class="${m.k===cur.k?"on":""}">${m.f} ${LANG==="en"?(COUNTRY_EN[m.n]||m.n):m.n}</button>`).join("");
  const categoryNames={world:"Seluruh dunia",business:"Bisnis & pasar",technology:"Teknologi",economy:"Ekonomi",asia:"Asia",europe:"Eropa",americas:"Amerika",africa:"Afrika & Timur Tengah"};if($("news-category"))Array.from($("news-category").options).forEach(o=>o.textContent=tr(categoryNames[o.value]||o.textContent));
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(n.__originalText===undefined)n.__originalText=n.nodeValue;let v=n.__originalText;if(LANG==="en"){for(const [id,en] of Object.entries(DICT.en)){if(id&&v.includes(id))v=v.split(id).join(en);}}n.nodeValue=v;}
- const attrs=[["kode","placeholder","Kode, mis. AAPL / TSE:7203 / SPY","Ticker, e.g. AAPL / TSE:7203 / SPY"],["watch-search","placeholder","Cari kode/nama, mis. BBCA atau Apple","Search ticker/name, e.g. BBCA or Apple"],["watch-symbol","placeholder","Atau simbol lengkap: IDX:BBCA","Or full symbol: IDX:BBCA"],["owner-search","placeholder","Nama perusahaan, mis. Microsoft atau Toyota","Company name, e.g. Microsoft or Toyota"]];for(const [id,a,idText,enText] of attrs)if($(id))$(id).setAttribute(a,LANG==="en"?enText:idText);
+ const attrs=[["kode","placeholder","Kode, mis. AAPL / TSE:7203 / SPY","Ticker, e.g. AAPL / TSE:7203 / SPY"],["watch-search","placeholder","Cari kode/nama, mis. BBCA atau Apple","Search ticker/name, e.g. BBCA or Apple"],["watch-symbol","placeholder","Atau simbol lengkap: IDX:BBCA","Or full symbol: IDX:BBCA"],["owner-search","placeholder","Nama perusahaan, mis. Microsoft atau Toyota","Company name, e.g. Microsoft or Toyota"],["alert-token","placeholder","Tempel API token","Paste API token"],["alert-symbol","placeholder","Ticker AS, contoh VOO / AAPL","US ticker, e.g. VOO / AAPL"]];for(const [id,a,idText,enText] of attrs)if($(id))$(id).setAttribute(a,LANG==="en"?enText:idText);
  if($("language"))$("language").value=LANG;
  if($("fx-base")&&fxCurrencies.length){const selected=$("fx-base").value;populateFxBases();$("fx-base").value=selected;}
 }
